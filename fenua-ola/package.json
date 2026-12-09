@@ -1,0 +1,7 @@
+{
+  "name": "fenua-ola",
+  "private": true,
+  "type": "module",
+  "description": "Static WebXR site. No build step. package.json only lets Node run the gesture tests.",
+  "scripts": { "test": "node --test tests/gestures.test.mjs" }
+}

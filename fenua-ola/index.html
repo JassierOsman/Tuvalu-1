@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fenua Ola: Growing Fongafale</title>
+<meta name="description" content="An interactive architecture research project for Fongafale, Tuvalu: a simulation, drawings and a walkable 3D and VR model with Quest 3 hand tracking.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.16/index.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.149.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="top"><div class="in"><b>Fenua Ola</b><nav class="nav" aria-label="Sections">
+<a href="#start">Start here</a><a href="#model">3D and VR</a><a href="#world">The island</a><a href="#rethink">Rethinking</a><a href="#hypotheses">Five ideas</a><a href="#engine">Test it</a><a href="#architecture">Drawings</a><a href="#materials">Materials</a><a href="#testing">Results</a><a href="#glossary">Words</a><a href="#sources">Sources</a></nav></div></header>
+<div id="pop" role="dialog" aria-live="polite"></div>
+
+<section class="band hero" id="top"><div class="in">
+<div class="grid">
+<div>
+<div class="tag" style="color:#b4c1c1">Fongafale islet, Funafuti atoll, Tuvalu</div>
+<h1>Fenua Ola<br>Growing Fongafale</h1>
+<p class="lead">The sea around Tuvalu is rising. The usual answer is to build walls or pile up sand. But this island was not built by people: it is made of the tiny shells of sea creatures, piled up by waves. This project asks a different question: <b style="color:#fff">can we help the island keep growing, and let people live with the water instead of against it?</b></p>
+<p class="lead" style="font-size:16px">It is not one building. It is a set of five connected ideas, tested in a simulation you can play with, a 3D model you can walk through, and drawings that explain how each part works.</p>
+</div>
+<figure style="margin:0">
+<svg viewBox="0 0 760 330" role="img" aria-label="Cross-section of Fongafale from the lagoon on the left to the ocean reef on the right, showing the main parts of the project">
+<defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6a70"/><stop offset="1" stop-color="#16302f"/></linearGradient></defs>
+<rect x="0" y="170" width="760" height="160" fill="url(#hs)"/>
+<path d="M0 262 L120 250 L190 228 L240 214 L262 180 L300 168 L360 176 L420 196 L470 200 L520 186 L600 170 L640 158 L662 178 L690 212 L760 216 L760 330 L0 330Z" fill="#d6c79f"/>
+<path d="M120 250 L190 228 L240 214 L262 180 L262 214 Z" fill="#e7d9ae" opacity=".9"/>
+<path d="M0 166 Q190 158 380 166 T760 164 L760 176 Q570 170 380 178 T0 178Z" fill="#7fb0b3" opacity=".55"/>
+<line x1="0" y1="170" x2="760" y2="170" stroke="#b4c1c1" stroke-dasharray="4 5"/>
+<line x1="0" y1="152" x2="760" y2="152" stroke="#a6473b" stroke-dasharray="2 4"/>
+<g fill="#c9b27c" stroke="#e9ece4" stroke-width=".8"><path d="M150 244 l12 -14 l12 14z"/><path d="M180 236 l12 -14 l12 14z"/><path d="M208 228 l12 -14 l12 14z"/></g>
+<g stroke="#e9ece4" stroke-width="1.2" fill="none"><path d="M690 212 l10 -16 l10 16 z M712 214 l10 -16 l10 16z M734 216 l10 -16 l10 16z"/></g>
+<g fill="#efe9dc"><circle cx="694" cy="200" r="3"/><circle cx="719" cy="203" r="3.5"/><circle cx="741" cy="205" r="2.5"/></g>
+<g fill="#6f8f4a"><rect x="398" y="160" width="16" height="4"/><rect x="420" y="162" width="16" height="4"/><rect x="444" y="160" width="16" height="4"/></g>
+<rect x="380" y="150" width="110" height="3" fill="#9c8462"/>
+<g><rect x="360" y="138" width="26" height="9" fill="#8a6a48"/><path d="M356 138 L373 120 L390 138Z" fill="#c9b27c"/><line x1="373" y1="147" x2="373" y2="196" stroke="#b4c1c1"/>
+<rect x="470" y="140" width="26" height="9" fill="#8a6a48"/><path d="M466 140 L483 122 L500 140Z" fill="#c9b27c"/><line x1="483" y1="149" x2="483" y2="200" stroke="#b4c1c1"/></g>
+<g fill="#e9ece4"><rect x="560" y="160" width="14" height="10"/><rect x="580" y="156" width="14" height="10"/><rect x="300" y="152" width="14" height="10"/></g>
+<g font-family="Inter Variable,Inter,sans-serif" font-size="12" fill="#e9ece4">
+<text x="8" y="196">Lagoon (calm side)</text><text x="664" y="250">Ocean reef</text>
+<text x="100" y="282">Fins catch sand → new land</text>
+<text x="262" y="122">New land</text>
+<text x="352" y="104">Flooded middle → water garden + floating homes</text>
+<text x="604" y="140">Storm ridge</text>
+<text x="600" y="300">Reef frames make sand</text>
+<text x="8" y="146" fill="#e7a093">Highest tide, 2076</text><text x="8" y="186" fill="#b4c1c1">Average sea</text></g>
+<g stroke="#e9ece4" stroke-width=".7"><line x1="160" y1="270" x2="170" y2="240"/><line x1="282" y1="126" x2="282" y2="176"/><line x1="660" y1="290" x2="705" y2="222"/></g>
+</svg>
+<p class="k" style="color:#b4c1c1">A slice through the island, from the lagoon on the left to the ocean on the right. Heights are stretched so the water levels can be seen.</p>
+</figure>
+</div>
+<div class="figs">
+<div><b>~5 mm</b><span>sea-level rise a year at Tuvalu, faster than the world average</span></div>
+<div><b>0.5–1 m</b><span>expected rise by 2100; up to 2 m in the worst case</span></div>
+<div><b>~25</b><span>days a year of high-tide flooding expected by the 2050s</span></div>
+<div><b>100%</b><span>of Tuvaluans live within 1 km of the ocean</span></div>
+</div>
+</div></section>
+
+<section class="band alt" id="start"><div class="in">
+<div class="tag">Start here</div>
+<h2>How to read this page</h2>
+<p class="lead">You do not need to know architecture. Words with a dotted underline, like <button class="term" data-t="pulaka">pulaka</button> or <button class="term" data-t="guide pile">guide pile</button>, explain themselves when you click them. Each idea is labelled by how sure we are about it:</p>
+<p style="font-size:15.5px"><span class="ev e">Proven</span> known science or already built somewhere · <span class="ev t">Being tested</span> works in trials, not yet at this scale · <span class="ev s">Speculative</span> a design bet that still needs research</p>
+<div class="steps3">
+<div class="card"><b>1 · Look</b>Walk around the island in 3D or VR and click any object to learn what it is.</div>
+<div class="card"><b>2 · Understand</b>Read why the usual answers fall short, and the five ideas that replace them.</div>
+<div class="card"><b>3 · Play</b>Change the year, the sea level and the design, and watch who stays dry.</div>
+<div class="card"><b>4 · Judge</b>Compare the options over 1, 10 and 50 years, including their risks.</div>
+</div>
+</div></section>
+
+<section class="band" id="model"><div class="in">
+<div class="tag">Look · 3D and VR model</div>
+<h2>Walk around the growing island</h2>
+<div class="how"><b>How to use:</b><span>Pick an option, a year and a water level with the buttons. Drag to turn the view, scroll to zoom, and <b>click any object</b> (a house, a raft, a reef frame) to see what it is. Choose <b>Walk</b> to explore on foot along the floating boardwalks, or jump to a place with the buttons under the model. You can also steer with <b>hand gestures</b> in a Quest 3 headset or with a webcam (see below).</span></div>
+<div class="vbar">
+<div class="grp"><span>Which option</span><div class="seg" data-k="alt"><button data-v="0">Do nothing</button><button data-v="1">Wall and fill</button><button data-v="2">Float</button><button data-v="3">Fenua Ola</button></div></div>
+<div class="grp"><span>When</span><div class="seg" data-k="year"><button data-v="2027">1 year · 2027</button><button data-v="2036">10 years · 2036</button><button data-v="2076">50 years · 2076</button></div></div>
+<div class="grp"><span>Water level</span><div class="seg" data-k="ev"><button data-v="ht">Normal high tide</button><button data-v="kt">King tide</button><button data-v="st">Storm</button></div></div>
+</div>
+<div class="viewer" id="viewer">
+<div class="hud" id="hud">Building the island…</div>
+<div class="info" id="info" role="dialog" aria-live="polite"><button class="x" id="infoX" aria-label="Close">×</button><div id="infoT"></div></div>
+<div class="toast" id="toast"></div>
+<div class="cap" id="cap" aria-live="polite"></div>
+<div class="cam" id="cam" hidden><video id="camVideo" playsinline muted></video><canvas id="camCanvas"></canvas><span id="camStatus">Camera off</span></div>
+<div class="consent" id="consent" hidden role="dialog" aria-labelledby="consentT"><b id="consentT">Use your camera to steer with your hands?</b><p>The video stays on this computer. It is analysed inside your browser and is never uploaded or saved. The hand-tracking program (MediaPipe) is downloaded once from the internet.</p><button class="btn vr" id="camAllow">Allow camera</button> <button class="btn" id="camCancel">Cancel</button></div>
+<div class="pad" id="pad"><span></span><button data-m="f" aria-label="Forward">▲</button><span></span><button data-m="l" aria-label="Turn left">◀</button><button data-m="b" aria-label="Back">▼</button><button data-m="r" aria-label="Turn right">▶</button></div>
+</div>
+<div class="stops" id="stops" aria-label="Jump to a place"></div>
+<div class="vbar">
+<div class="grp"><span>How to move</span><div class="seg" data-k="mode"><button data-v="orbit">Fly around</button><button data-v="walk">Walk</button><button data-v="tour">Guided tour</button></div></div>
+<div class="grp"><span>Heights</span><div class="seg" data-k="ex"><button data-v="1">Real</button><button data-v="3">Stretched ×3</button></div></div>
+<div class="grp"><span>Scale of the 1:70 model</span><div class="seg" data-k="scale"><button data-v="eye">Eye level (as a person)</button><button data-v="model">Tabletop (whole model)</button></div></div>
+<button class="btn vr" id="vrBtn">Enter VR</button>
+<button class="btn" id="camStart">Start camera</button>
+<button class="btn" id="camStop">Stop camera</button>
+<button class="btn" id="resetPos">Reset position</button>
+<button class="btn" id="fsBtn">Full screen</button>
+</div>
+<p class="msg" id="vrMsg">Fly around: drag to turn, right-drag or two fingers to slide, scroll or pinch to zoom, double-click to land and walk. Walk: W A S D or arrow keys, drag to look. You can only walk on dry ground, boardwalks and decks; open water stops you, as it would in real life.</p>
+<div class="gest" aria-label="Hand gestures">
+<div><b>Thumb + index finger</b>Walk forward, where you look</div>
+<div><b>Thumb + little finger</b>Turn right</div>
+<div><b>Thumb + ring finger</b>Turn left</div>
+<div><b>Let go</b>Stop</div></div>
+<p class="k">Hand control works with Meta Quest 3 hand tracking in VR (put the controllers down), or on a computer with a webcam (press Start camera). Keep your hand open between gestures.</p>
+<details class="dbg"><summary>Debug panel</summary><dl id="dbg"></dl></details>
+<div class="legend"><span><i style="background:#efe9dc"></i>Homes, dry</span><span><i style="background:#a6473b"></i>Homes flooded at this water level</span><span><i style="background:#8a6a48"></i>Floating homes (vaka fale)</span><span><i style="background:#9c8462"></i>Floating boardwalks</span><span><i style="background:#6f8f4a"></i>Pulaka rafts</span><span><i style="background:#d9d2c3"></i>Reef frames</span><span><i style="background:#b9ad94"></i>Sand fins</span><span><i style="background:#e7d9ae"></i>New land made by the fins</span></div>
+<p class="k">VR headset: open this page in the Meta Quest Browser and press Enter VR. "Eye level" puts you on a boardwalk at a person's height inside the 1:70 model; "Tabletop" shows the whole 1:70 model at its real size beside you. With hands: use the pinch gestures above. With controllers: trigger jumps to the green ring, left stick walks, right stick turns, left grip changes the year, right grip changes the water level.</p>
+</div></section>
+
+<section class="band alt" id="world"><div class="in">
+<div class="tag">Understand · The island today</div>
+<h2>Water reaches Fongafale from three directions</h2>
+<div class="two" style="margin-top:18px">
+<div>
+<p class="lead" style="color:var(--ink)">Fongafale is a long, thin strip of sand on the eastern edge of Funafuti <button class="term" data-t="atoll">atoll</button>. About half of Tuvalu's 11,000 people live here. On one side is the calm lagoon; on the other, the open Pacific.</p>
+<p><b>1 · From the ocean.</b> Storm waves wash over the pile of coral gravel on the ocean side. The shallow <button class="term" data-t="reef flat">reef flat</button> in front breaks most of the wave energy, so a healthy reef means a safer shore. <span class="ev e">Proven</span></p>
+<p><b>2 · From below.</b> The middle of the island is an old swamp filled with porous coral rubble, like a sponge. At the highest tides (<button class="term" data-t="king tide">king tides</button>) the sea pushes up through the ground and makes puddles and lakes far from any beach. This also spoils the thin layer of fresh water under the island (the <button class="term" data-t="freshwater lens">freshwater lens</button>) and the pits where people grow <button class="term" data-t="pulaka">pulaka</button>. <span class="ev e">Proven</span></p>
+<p><b>3 · From the lagoon.</b> The lagoon beach is eroding. New land has been made by pumping lagoon sand onto the shore (<button class="term" data-t="TCAP">TCAP</button>: 7.3 hectares in 2023 and about 8 more by 2025). <span class="ev e">Proven</span></p>
+<p><b>What the island is made of.</b> Most of the sand is the shells of <button class="term" data-t="foraminifera">foraminifera</button>, tiny single-celled sea creatures living on the reef. When they die, waves carry their shells ashore. The island is the product of a living system, and studies show many of Tuvalu's islets have changed shape, and some have grown, over recent decades. <span class="ev e">Proven</span></p>
+<p class="src">Sources: NASA 2023; UNDP TCAP; Commonwealth Secretariat 2026; Fujita et al. 2009; Kench et al. 2018.</p>
+</div>
+<div>
+<img class="loc" alt="Map of Funafuti atoll with Fongafale islet marked on its eastern rim, with an inset locating Tuvalu north-east of Australia" src="assets/img/fongafale-locator.png">
+<p class="k">Where it is: Funafuti atoll, with Fongafale on its eastern edge.</p>
+</div>
+</div>
+<h3 style="margin-top:34px">Who depends on whom</h3>
+<p class="k">Red arrows: how rising seas cause harm. Green arrows: the links this project tries to strengthen.</p>
+<div class="atlas card" style="margin-top:10px">
+<svg viewBox="0 0 1000 420" role="img" aria-label="Diagram linking sea level, reef, foraminifera, sand, land, groundwater, fresh water and pulaka, and households">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a6473b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f7f4a"/></marker></defs>
+<g fill="none" stroke-width="1.6">
+<path d="M170 80 L300 80" stroke="#a6473b" marker-end="url(#ar)"/><path d="M115 104 L115 300" stroke="#a6473b" marker-end="url(#ar)"/>
+<path d="M390 80 L520 80" stroke="#5f7f4a" marker-end="url(#ag)"/><path d="M620 80 L740 80" stroke="#5f7f4a" marker-end="url(#ag)"/>
+<path d="M795 104 L795 170" stroke="#5f7f4a" marker-end="url(#ag)"/><path d="M800 218 L805 300" stroke="#5f7f4a" marker-end="url(#ag)"/>
+<path d="M180 330 L470 330" stroke="#a6473b" marker-end="url(#ar)"/><path d="M610 330 L740 330" stroke="#5f7f4a" marker-end="url(#ag)"/>
+<path d="M870 330 Q950 250 870 215" stroke="#a6473b" marker-end="url(#ar)"/><path d="M345 104 Q345 220 470 315" stroke="#5f7f4a" marker-end="url(#ag)"/>
+</g>
+<g font-family="Inter Variable,Inter,sans-serif" font-size="15" text-anchor="middle" fill="#182827">
+<rect x="60" y="56" width="110" height="48" rx="6" fill="#dddacf"/><text x="115" y="85">Sea level</text>
+<rect x="300" y="56" width="90" height="48" rx="6" fill="#ead2c6"/><text x="345" y="85">Reef</text>
+<rect x="520" y="56" width="100" height="48" rx="6" fill="#ead2c6"/><text x="570" y="85">Shell creatures</text>
+<rect x="740" y="56" width="110" height="48" rx="6" fill="#efe3c0"/><text x="795" y="85">Sand</text>
+<rect x="740" y="170" width="120" height="48" rx="6" fill="#efe3c0"/><text x="800" y="199">Land</text>
+<rect x="50" y="306" width="130" height="48" rx="6" fill="#d3e0dd"/><text x="115" y="335">Water from below</text>
+<rect x="470" y="306" width="140" height="48" rx="6" fill="#d3e0dd"/><text x="540" y="335">Fresh water, food</text>
+<rect x="740" y="306" width="130" height="48" rx="6" fill="#e6e2d4"/><text x="805" y="335">Families</text>
+</g>
+<g font-family="Inter Variable,Inter,sans-serif" font-size="12.5" fill="#4f6467">
+<text x="235" y="70" text-anchor="middle">waves, heat</text><text x="455" y="70" text-anchor="middle">home for</text><text x="680" y="70" text-anchor="middle">shells</text>
+<text x="300" y="322" text-anchor="middle">salt rises</text><text x="675" y="322" text-anchor="middle">keeps alive</text>
+<text x="905" y="250">pumping, waste</text><text x="350" y="250">reef frames help</text><text x="812" y="262">homes on new land</text>
+</g></svg>
+</div>
+</div></section>
+
+<section class="band" id="rethink"><div class="in">
+<div class="tag">Understand · Rethinking the problem</div>
+<h2>Before designing anything, question the question</h2>
+<p class="lead">The brief could be read as "protect Fongafale from the sea". That framing hides five assumptions. Each one, once questioned, opens a different kind of answer.</p>
+<div class="ass">
+<div class="row"><div><s>Land is fixed ground that must be defended.</s></div><div>→</div><div><b>Land is something the reef keeps making.</b> Atoll islands are piles of reef sand and gravel that move and can grow. So the design question becomes: how do we keep the sand factory working, and keep its sand here? <span class="ev e">Proven</span><small>Kench et al. 2018 measured shoreline change on Tuvalu's islets; Fujita et al. 2009 measured shell production around Fongafale.</small></div></div>
+<div class="row"><div><s>Flooding comes over the beach.</s></div><div>→</div><div><b>In the middle of the island, flooding comes up through the ground.</b> A wall cannot stop it. Raising the land helps, but only where you fill. So the design must accept water in some places. <span class="ev e">Proven</span><small>Groundwater studies of Fongafale; JICA surveys.</small></div></div>
+<div class="row"><div><s>Sand is a material to dig up and move.</s></div><div>→</div><div><b>Sand is a living crop.</b> Dredging takes in a few months what the reef makes over many years. The goal shifts from moving sand to growing and catching it. <span class="ev t">Being tested</span><small>The comparison of growth rates on this site still needs field measurement.</small></div></div>
+<div class="row"><div><s>A house must stay still.</s></div><div>→</div><div><b>A home can move with the water: up and down every tide, and across the island over decades.</b> Floating (amphibious) houses already exist, for example in the Netherlands. <span class="ev e">Proven</span><small>Moving whole neighbourhoods over decades as new land appears is <span class="ev s">Speculative</span>.</small></div></div>
+<div class="row"><div><s>People are the only users.</s></div><div>→</div><div><b>The shell creatures, corals, fish, birds and turtles do the island-building work.</b> They are clients too: design for them first and they keep making the ground people need. <span class="ev t">Being tested</span></div></div>
+</div>
+
+<h3 style="margin-top:34px">Processes that usually get overlooked</h3>
+<div class="proc">
+<div class="card"><b>Shell creatures make sand <span class="ev e">Proven</span></b><p>Foraminifera build shells from calcium in seawater. Warmer, more acidic oceans can slow them, which is a real risk to the whole idea.</p></div>
+<div class="card"><b>Storms can build land as well as destroy it <span class="ev e">Proven</span></b><p>Big waves throw coral rubble onto the shore and can raise ridges. A design that lets some storm material land, instead of blocking all of it, keeps this going.</p></div>
+<div class="card"><b>Electricity can grow stone in seawater <span class="ev e">Proven</span></b><p>A weak current through a steel frame makes limestone-like minerals form on it (<button class="term" data-t="mineral accretion">mineral accretion</button>). Using it at the scale of a whole reef is <span class="ev s">Speculative</span>.</p></div>
+<div class="card"><b>Fresh water floats on salt water <span class="ev e">Proven</span></b><p>Rainwater sits on top of seawater inside the island, like oil on water. Less pumping and more rain soaking in keep that layer thick.</p></div>
+<div class="card"><b>Bacteria can glue sand into rock <span class="ev t">Being tested</span></b><p>Some soil bacteria make calcium carbonate that cements loose sand (<button class="term" data-t="MICP">MICP</button>). On tropical beaches, natural "beachrock" forms in a similar way.</p></div>
+<div class="card"><b>Floating needs no lifting machine <span class="ev e">Proven</span></b><p>When water rises under something that floats, it lifts it for free. The flood itself becomes the jack.</p></div>
+</div>
+
+<h3 style="margin-top:34px">Unexpected links between fields</h3>
+<div class="link">
+<div class="card"><small>Biology × fabrication</small><b>Shell creatures as 3D printers.</b><p>They print the island one shell at a time. The design gives them more surface to live on and keeps their output here.</p></div>
+<div class="card"><small>Electrochemistry × structure</small><b>Stone that grows and repairs itself.</b><p>Accreted frames thicken over time and fill their own cracks.</p></div>
+<div class="card"><small>Groundwater science × housing</small><b>The flood lifts the house.</b><p>Water rising from below is turned from damage into lifting force.</p></div>
+<div class="card"><small>Microbiology × coastal engineering</small><b>Bacteria instead of concrete.</b><p>Cementing new sand edges biologically instead of with imported cement.</p></div>
+<div class="card"><small>Sensors × ecology × design</small><b>A design that updates itself.</b><p>Each year, measured sand, tide and salt data reset the next modules' shape and position.</p></div>
+<div class="card"><small>Anthropology × planning</small><b>Land belongs to families.</b><p>Tuvaluan land is held by extended families (<button class="term" data-t="kaitasi">kaitasi</button>). Who owns new land, and who may float where, must be decided with the community and elders (<button class="term" data-t="Kaupule">Kaupule</button>).</p></div>
+</div>
+
+<h3 style="margin-top:34px">Turning problems into design drivers</h3>
+<div class="scroll" style="margin-top:10px"><table class="stack">
+<thead><tr><th>Constraint</th><th>Usually seen as</th><th>Here it becomes</th></tr></thead>
+<tbody>
+<tr><td>Water rising through the ground</td><td>Damage</td><td>Free lifting force for floating homes, and a water supply for gardens</td></tr>
+<tr><td>Salty seawater everywhere</td><td>Corrosion</td><td>The liquid in which stone can be grown on frames</td></tr>
+<tr><td>Strong sun all year</td><td>Heat</td><td>Solar power for growing the reef frames</td></tr>
+<tr><td>Waves</td><td>Erosion</td><td>The motor that carries sand to where the fins want it</td></tr>
+<tr><td>Heavy rain, about 3,500 mm a year</td><td>Flooding</td><td>Drinking water in every floating home, and fresh water for floating pulaka beds</td></tr>
+<tr><td>Very remote, little building material</td><td>Cost</td><td>Build from what grows here: sand, coconut fibre, accreted stone, lashing</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="hypotheses"><div class="in">
+<div class="tag">Understand · Five ideas, not one solution</div>
+<h2>Five design ideas, each one a hypothesis to test</h2>
+<p class="lead">Instead of one fixed answer, the project puts forward five connected ideas. Each is treated like an experiment: what it claims, what is already proven, what is a bet, and how it could fail.</p>
+<div class="how"><b>How to use:</b><span>Click an idea to open it. Press <b>See it in 3D</b> to fly the model to that place.</span></div>
+<div class="htabs" role="tablist" id="htabs"></div>
+<div class="hpane" id="hpane" role="tabpanel"></div>
+</div></section>
+
+<section class="band" id="engine"><div class="in">
+<div class="tag">Play · The design engine</div>
+<h2>Test three ways of answering the sea, from 2026 to 2100</h2>
+<p class="lead">This is a simple simulation of the island. It compares three options with doing nothing: <b>Wall and fill</b> (build a sea wall and raise the low ground with sand), <b>Float</b> (move people onto a large floating platform in the lagoon) and <b>Fenua Ola</b> (the five ideas working together).</p>
+<div class="how"><b>How to use:</b><span>Pick an option, then press ▶ to watch the years pass or drag the year slider. Try a higher sea level or a storm. For each option, move its sliders to change the design. <b>Click on the map</b> to see what is happening at that spot. Everything here also changes the 3D model above.</span></div>
+<div class="eng">
+<div class="panel">
+<div class="grp"><span>Option</span><div class="seg" data-k="alt"><button data-v="0">Do nothing</button><button data-v="1">Wall and fill</button><button data-v="2">Float</button><button data-v="3">Fenua Ola</button></div></div>
+<div class="play" style="margin-top:12px"><button id="play" aria-label="Play the years">▶</button><div><div id="yv">2036</div><div class="k">Year</div></div></div>
+<input type="range" id="year" min="2026" max="2100" step="1" value="2036" aria-label="Year">
+<div class="grp" style="margin-top:6px"><span>How much will the sea rise by 2100?</span><div class="seg" data-k="path"><button data-v="0.5">0.5 m · low</button><button data-v="0.75">0.75 m · middle</button><button data-v="1">1 m · high</button><button data-v="2">2 m · extreme</button></div></div>
+<div class="grp" style="margin-top:10px"><span>Water level</span><div class="seg" data-k="ev"><button data-v="ht">High tide</button><button data-v="kt">King tide</button><button data-v="st">Storm</button></div></div>
+<div class="pgrp" id="p1">
+<div class="lab">Sea wall height <b id="o_wall"></b></div><p class="hint">Height of the wall on the ocean side, above today's average sea.</p><input type="range" id="wall" min="3" max="5.5" step="0.1">
+<div class="lab">Low ground raised by 2050 <b id="o_fill"></b></div><p class="hint">Share of the low middle of the island covered with dredged sand.</p><input type="range" id="fill" min="0" max="100" step="5"></div>
+<div class="pgrp" id="p2"><div class="lab">People on the floating platform <b id="o_plat"></b></div><p class="hint">How many people the lagoon platform can house when finished (2050).</p><input type="range" id="plat" min="500" max="5000" step="100"></div>
+<div class="pgrp" id="p3">
+<div class="lab">Reef frames: how many <b id="o_rd"></b></div><p class="hint">More frames calm more waves and host more shell creatures, but block water flow if too dense.</p><input type="range" id="rd" min="0" max="100" step="5">
+<div class="lab">Solar power for growing stone <b id="o_kw"></b></div><p class="hint">More power grows the frames faster and helps the reef make more sand.</p><input type="range" id="kw" min="0" max="200" step="10">
+<div class="lab">Sand fins: length of lagoon shore <b id="o_sg"></b></div><p class="hint">Where new land can form.</p><input type="range" id="sg" min="0" max="900" step="50">
+<div class="lab">Gap between fins <b id="o_sp"></b></div><p class="hint">Measured in fin heights. About 4 catches the most sand; too close or too far catches less.</p><input type="range" id="sp" min="2" max="8" step="0.5">
+<div class="lab">Starter sand added each year <b id="o_nour"></b></div><p class="hint">The reef alone makes sand slowly, so the fins are "seeded" at first. Set to 0 to see the reef working alone.</p><input type="range" id="nour" min="0" max="30000" step="1000">
+<div class="lab">Flooded middle turned into water garden <b id="o_core"></b></div><p class="hint">Lowest ground first; houses there move to floating homes or new land.</p><input type="range" id="core" min="0" max="100" step="5">
+<div class="lab">Floating homes built <b id="o_vaka"></b></div><p class="hint">Each holds one household of about 7 people.</p><input type="range" id="vaka" min="0" max="400" step="10">
+</div>
+<button class="btn" id="reset" style="margin-top:12px">Reset sliders</button>
+</div>
+<div class="panel plan"><canvas id="plan" aria-label="Map of Fongafale. Click a spot to see what is happening there"></canvas><div class="pinfo" id="pinfo"></div></div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="panel read" id="read"></div>
+<div class="panel"><div class="k" style="margin-bottom:6px">Share of homes with dry floors at a king tide, for the chosen sea-level rise</div><div class="chart" id="chart"></div></div>
+</div>
+</div>
+<details class="note" style="margin-top:16px"><summary>What is real and what is assumed in this simulation</summary>
+<p><b>From research:</b> the sea-level rise paths (NASA 2023), the island sitting between lagoon and ocean, the TCAP raised land, the shell origin of the sand, how much stone mineral accretion grows per unit of electricity, and sand build-up seen in fin trials in the Maldives.</p>
+<p><b>Assumed for this model:</b> the island shape is simplified, not surveyed; heights follow one typical slice (lagoon edge, low middle about 1.3 m, ocean ridge about 3.4 m above today's average sea). About 950 homes with 7 people each are placed by a fixed pattern. Water rises through the porous middle, so any ground lower than the water floods. A storm adds 0.45 m everywhere and 0.7 m near the ocean, reduced by the reef frames. The reef's own sand supply is taken as 300 m³ a year, up to three times more with powered frames. Fins keep 25–80% of the sand that reaches them. The fresh-water and wildlife figures are relative scores. Read every number as a design hypothesis, not a forecast.</p>
+</details>
+</div></section>
+
+<section class="band alt" id="architecture"><div class="in">
+<div class="tag">Look closer · Drawings</div>
+<h2>How the parts are built</h2>
+<p class="lead">A plan is a view from above. A section is a view as if the thing were sliced through. An elevation is a straight-on view from the side. Each drawing has a numbered key.</p>
+<div class="plates">
+<figure class="w"><svg viewBox="0 0 1200 380" role="img" aria-label="Long section through the island with the parts of the project">
+<rect x="0" y="0" width="1200" height="380" fill="#f6f5f0"/>
+<path d="M0 300 L180 292 L300 276 L380 262 L420 226 L470 214 L560 226 L640 240 L720 244 L790 232 L880 214 L940 200 L980 214 L1010 248 L1200 254 L1200 380 L0 380Z" fill="#e4d8b8" stroke="#8a7a5a"/>
+<path d="M180 292 L300 276 L380 262 L420 226 L420 262 Z" fill="#f0e4bd"/>
+<g stroke-width="1.4" fill="none"><line x1="0" y1="232" x2="1200" y2="232" stroke="#51767c"/><line x1="0" y1="214" x2="1200" y2="214" stroke="#51767c" stroke-dasharray="6 4"/><line x1="0" y1="194" x2="1200" y2="194" stroke="#a6473b" stroke-dasharray="3 4"/></g>
+<rect x="560" y="226" width="240" height="20" fill="#51767c" opacity=".35"/>
+<g fill="#b9ad94" stroke="#6d6a63"><path d="M200 292 l14 -18 l14 18z"/><path d="M240 286 l14 -18 l14 18z"/><path d="M280 280 l14 -18 l14 18z"/><path d="M320 274 l14 -18 l14 18z"/></g>
+<g stroke="#6d6a63" fill="none" stroke-width="1.6"><path d="M1030 250 l14 -24 l14 24 z M1070 252 l14 -24 l14 24 z M1110 253 l14 -24 l14 24 z M1150 254 l14 -24 l14 24z"/></g>
+<g fill="#efe9dc" stroke="#8a7a5a"><ellipse cx="1044" cy="236" rx="11" ry="7"/><ellipse cx="1084" cy="238" rx="12" ry="7"/><ellipse cx="1124" cy="240" rx="9" ry="6"/></g>
+<rect x="560" y="208" width="240" height="4" fill="#9c8462"/>
+<g><g transform="translate(600 0)"><line x1="0" y1="150" x2="0" y2="246" stroke="#6d6a63" stroke-width="3"/><rect x="-26" y="196" width="52" height="14" fill="#8a6a48"/><rect x="-22" y="176" width="3" height="20" fill="#5b4a3a"/><rect x="19" y="176" width="3" height="20" fill="#5b4a3a"/><path d="M-32 178 L0 154 L32 178Z" fill="#c9b27c"/></g>
+<g transform="translate(720 0)"><line x1="0" y1="150" x2="0" y2="246" stroke="#6d6a63" stroke-width="3"/><rect x="-26" y="196" width="52" height="14" fill="#8a6a48"/><rect x="-22" y="176" width="3" height="20" fill="#5b4a3a"/><rect x="19" y="176" width="3" height="20" fill="#5b4a3a"/><path d="M-32 178 L0 154 L32 178Z" fill="#c9b27c"/></g>
+<g fill="#6f8f4a"><rect x="640" y="222" width="24" height="5"/><rect x="660" y="222" width="20" height="5"/><rect x="760" y="222" width="20" height="5"/></g></g>
+<g fill="#ece6d8" stroke="#8a7a5a"><rect x="430" y="200" width="22" height="14"/><rect x="462" y="198" width="22" height="14"/><rect x="840" y="204" width="22" height="14"/><rect x="890" y="194" width="22" height="14"/></g>
+<g font-family="Inter Variable,Inter,sans-serif" font-size="13" fill="#182827">
+<text x="16" y="28" font-weight="650" font-size="15">Section: a slice from lagoon to ocean (heights stretched ×10)</text>
+<text x="16" y="228" fill="#51767c">Average sea, 2026</text><text x="16" y="210" fill="#51767c">King tide, 2036</text><text x="16" y="190" fill="#a6473b">King tide, 2076</text></g>
+<g font-family="Inter Variable,Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">
+<circle cx="260" cy="320" r="11" fill="#182827"/><text x="260" y="324" text-anchor="middle">1</text>
+<circle cx="440" cy="170" r="11" fill="#182827"/><text x="440" y="174" text-anchor="middle">2</text>
+<circle cx="660" cy="130" r="11" fill="#182827"/><text x="660" y="134" text-anchor="middle">3</text>
+<circle cx="680" cy="196" r="11" fill="#182827"/><text x="680" y="200" text-anchor="middle">4</text>
+<circle cx="910" cy="170" r="11" fill="#182827"/><text x="910" y="174" text-anchor="middle">5</text>
+<circle cx="1090" cy="300" r="11" fill="#182827"/><text x="1090" y="304" text-anchor="middle">6</text></g>
+</svg>
+<div class="key">
+<div><i>1</i><span><b>Sand fins</b> slow the water so sand drops and a bank builds up towards the shore.</span></div>
+<div><i>2</i><span><b>New land</b> made by the fins, planted with salt-tolerant shrubs. Families can move here.</span></div>
+<div><i>3</i><span><b>Floating homes (vaka fale)</b> on posts. They rest on the ground at low water and float at high water.</span></div>
+<div><i>4</i><span><b>Water garden</b>: the flooded middle, with floating pulaka beds and a floating boardwalk.</span></div>
+<div><i>5</i><span><b>Storm ridge</b>: the natural high bank of coral gravel on the ocean side.</span></div>
+<div><i>6</i><span><b>Reef frames</b> grow stone, calm waves and give shell creatures a home.</span></div>
+</div></figure>
+
+<figure><svg viewBox="0 0 560 400" role="img" aria-label="Plan from above of one group of six floating homes around a shared deck">
+<rect width="560" height="400" fill="#f6f5f0"/>
+<rect x="20" y="40" width="520" height="330" fill="#cfe0dd"/>
+<rect x="20" y="40" width="520" height="330" fill="none" stroke="#51767c" stroke-dasharray="6 4"/>
+<rect x="20" y="186" width="520" height="12" fill="#9c8462"/>
+<g fill="#6f8f4a" stroke="#4f6a35"><polygon points="50,90 66,80 82,90 82,110 66,120 50,110"/><polygon points="90,90 106,80 122,90 122,110 106,120 90,110"/><polygon points="460,290 476,280 492,290 492,310 476,320 460,310"/><polygon points="420,290 436,280 452,290 452,310 436,320 420,310"/><polygon points="470,80 486,70 502,80 502,100 486,110 470,100"/></g>
+<g transform="translate(280 192)">
+<polygon points="0,-40 35,-20 35,20 0,40 -35,20 -35,-20" fill="#b8a07a" stroke="#5b4a3a"/>
+<g fill="#c9b27c" stroke="#5b4a3a">
+<polygon transform="translate(0 -96)" points="0,-36 31,-18 31,18 0,36 -31,18 -31,-18"/>
+<polygon transform="translate(82 -48)" points="0,-36 31,-18 31,18 0,36 -31,18 -31,-18"/>
+<polygon transform="translate(82 48)" points="0,-36 31,-18 31,18 0,36 -31,18 -31,-18"/>
+<polygon transform="translate(0 96)" points="0,-36 31,-18 31,18 0,36 -31,18 -31,-18"/>
+<polygon transform="translate(-82 48)" points="0,-36 31,-18 31,18 0,36 -31,18 -31,-18"/>
+<polygon transform="translate(-82 -48)" points="0,-36 31,-18 31,18 0,36 -31,18 -31,-18"/></g>
+<g fill="#182827"><circle cx="20" cy="-110" r="4.5"/><circle cx="102" cy="-62" r="4.5"/><circle cx="102" cy="62" r="4.5"/><circle cx="20" cy="110" r="4.5"/><circle cx="-62" cy="62" r="4.5"/><circle cx="-62" cy="-62" r="4.5"/></g>
+</g>
+<path d="M420 140 q20 -8 40 0 q-20 8 -40 0z" fill="#8a6a48"/>
+<g font-family="Inter Variable,Inter,sans-serif" font-size="13" fill="#182827"><text x="20" y="26" font-weight="650" font-size="15">Plan from above: one neighbourhood of six homes</text></g>
+<g font-family="Inter Variable,Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">
+<circle cx="66" cy="140" r="11" fill="#182827"/><text x="66" y="144" text-anchor="middle">1</text>
+<circle cx="520" cy="352" r="11" fill="#182827"/><text x="520" y="356" text-anchor="middle">2</text>
+<circle cx="300" cy="150" r="11" fill="#a6473b"/><text x="300" y="154" text-anchor="middle">3</text>
+<circle cx="280" cy="192" r="11" fill="#182827"/><text x="280" y="196" text-anchor="middle">4</text>
+<circle cx="280" cy="300" r="11" fill="#182827"/><text x="280" y="304" text-anchor="middle">5</text>
+<circle cx="60" cy="210" r="11" fill="#182827"/><text x="60" y="214" text-anchor="middle">6</text>
+<circle cx="440" cy="120" r="11" fill="#182827"/><text x="440" y="124" text-anchor="middle">7</text></g>
+</svg>
+<div class="key">
+<div><i>1</i><span><b>Pulaka raft</b>: a floating garden bed, about 4.5 m across. Pulaka (giant swamp taro, a staple food) grows in compost watered by rain, so its roots stay above the salty water underneath.</span></div>
+<div><i>2</i><span><b>Tidal garden basin</b>: the low middle of the island, allowed to fill with water at high tide. Instead of a flooded street it becomes a shallow garden pond for rafts, fish and birds.</span></div>
+<div><i>3</i><span><b>Guide pile</b>: a strong post driven into the ground next to each home. A sleeve on the home slides up and down it, so the home floats straight up with the water and cannot drift away.</span></div>
+<div><i>4</i><span><b>Shared deck</b>: a floating platform where the six households cook, mend nets and meet.</span></div>
+<div><i>5</i><span><b>Floating home (vaka fale)</b>: one household, about 9 m across, with a rain tank in its hull.</span></div>
+<div><i>6</i><span><b>Floating boardwalk</b>: a walkway that rises with the tide and links every group to the next and to dry land. This is how people walk; the rafts are gardens, not paths.</span></div>
+<div><i>7</i><span><b>Canoe</b> (paopao) for reaching the rafts and the outer homes.</span></div>
+</div></figure>
+
+<figure><svg viewBox="0 0 560 380" role="img" aria-label="Section through a floating home at three water levels">
+<rect width="560" height="380" fill="#f6f5f0"/>
+<rect x="0" y="300" width="560" height="80" fill="#e4d8b8"/>
+<g stroke-width="1.2"><line x1="0" y1="290" x2="560" y2="290" stroke="#51767c"/><line x1="0" y1="250" x2="560" y2="250" stroke="#51767c" stroke-dasharray="5 4"/><line x1="0" y1="212" x2="560" y2="212" stroke="#a6473b" stroke-dasharray="3 4"/></g>
+<rect x="0" y="250" width="560" height="50" fill="#51767c" opacity=".25"/>
+<line x1="280" y1="60" x2="280" y2="330" stroke="#6d6a63" stroke-width="6"/>
+<g transform="translate(0 -4)">
+<path d="M170 256 L390 256 L376 236 L184 236 Z" fill="#8a6a48"/>
+<rect x="190" y="242" width="40" height="10" fill="#51767c" opacity=".7"/>
+<rect x="176" y="226" width="208" height="10" fill="#b8a07a"/>
+<rect x="186" y="150" width="6" height="76" fill="#5b4a3a"/><rect x="368" y="150" width="6" height="76" fill="#5b4a3a"/>
+<path d="M150 154 L280 96 L410 154 Z" fill="#c9b27c" stroke="#8a7a5a"/>
+<rect x="262" y="226" width="36" height="30" fill="none" stroke="#182827"/>
+</g>
+<g font-family="Inter Variable,Inter,sans-serif" font-size="13" fill="#182827"><text x="16" y="26" font-weight="650" font-size="15">Section: inside a floating home</text>
+<text x="16" y="286" fill="#51767c">Low water: rests on the ground</text><text x="16" y="246" fill="#51767c">King tide 2036</text><text x="16" y="208" fill="#a6473b">King tide 2076: floats ~0.9 m higher</text></g>
+<g font-family="Inter Variable,Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">
+<circle cx="440" cy="120" r="11" fill="#182827"/><text x="440" y="124" text-anchor="middle">1</text>
+<circle cx="440" cy="180" r="11" fill="#182827"/><text x="440" y="184" text-anchor="middle">2</text>
+<circle cx="420" cy="250" r="11" fill="#182827"/><text x="420" y="254" text-anchor="middle">3</text>
+<circle cx="210" cy="268" r="11" fill="#182827"/><text x="210" y="272" text-anchor="middle">4</text>
+<circle cx="300" cy="80" r="11" fill="#a6473b"/><text x="300" y="84" text-anchor="middle">5</text></g>
+</svg>
+<div class="key">
+<div><i>1</i><span><b>Roof</b> of thatch on a light timber frame; its gutter fills the rain tank.</span></div>
+<div><i>2</i><span><b>Open sides</b> so sea breezes cool the home, as in a traditional fale.</span></div>
+<div><i>3</i><span><b>Hull</b>: the floating base, made of coconut fibre and mushroom-root material sealed in a grown-stone mesh.</span></div>
+<div><i>4</i><span><b>Rain tank</b> in the bottom of the hull: drinking water that also keeps the home steady.</span></div>
+<div><i>5</i><span><b>Guide pile</b>: the home slides up and down this post.</span></div>
+</div></figure>
+
+<figure><svg viewBox="0 0 560 330" role="img" aria-label="A reef frame after 1, 10 and 50 years">
+<rect width="560" height="330" fill="#f6f5f0"/>
+<rect x="0" y="260" width="560" height="70" fill="#ead2c6"/>
+<g fill="none" stroke="#6d6a63" stroke-width="2"><path d="M60 260 L110 170 L160 260 Z M110 170 L110 230"/></g>
+<g fill="none" stroke="#8a8478" stroke-width="7"><path d="M230 260 L280 170 L330 260 Z M280 170 L280 230"/></g>
+<g fill="none" stroke="#d9d2c3" stroke-width="18" stroke-linejoin="round"><path d="M400 260 L450 170 L500 260 Z M450 170 L450 230"/></g>
+<g fill="#c98f7a"><circle cx="432" cy="190" r="9"/><circle cx="476" cy="216" r="11"/><circle cx="452" cy="248" r="8"/><circle cx="300" cy="210" r="5"/></g>
+<g fill="#efe9dc"><circle cx="420" cy="256" r="3"/><circle cx="486" cy="254" r="3"/><circle cx="270" cy="256" r="2"/></g>
+<g font-family="Inter Variable,Inter,sans-serif" font-size="13" fill="#182827" text-anchor="middle">
+<text x="110" y="290">Year 1: bare steel</text><text x="280" y="290">Year 10: stone crust</text><text x="450" y="290">Year 50: living reef</text>
+<text x="280" y="26" font-weight="650" font-size="15">Detail: one reef frame over time</text>
+<text x="280" y="48" fill="#4f6467" font-size="12.5">A 4 m steel pyramid; a weak current from floating solar panels makes stone grow on it</text></g>
+</svg><figcaption><b>Reef frame.</b> The frame starts as thin steel. Minerals from seawater coat it in a stone crust, corals attach, and shell creatures live among them. How many frames, and how far apart, is set in the design engine.</figcaption></figure>
+
+<figure><svg viewBox="0 0 560 330" role="img" aria-label="Sand fins seen from above and from the side">
+<rect width="560" height="330" fill="#f6f5f0"/>
+<rect x="0" y="40" width="560" height="160" fill="#cfe0dd"/><rect x="0" y="40" width="560" height="38" fill="#e4d8b8"/>
+<g stroke="#6d6a63" stroke-width="5" stroke-linecap="round"><path d="M60 120 l40 -24 l40 24 M180 120 l40 -24 l40 24 M300 120 l40 -24 l40 24 M420 120 l40 -24 l40 24"/><path d="M120 172 l40 -24 l40 24 M240 172 l40 -24 l40 24 M360 172 l40 -24 l40 24"/></g>
+<g fill="#e7d9ae" opacity=".9"><ellipse cx="100" cy="92" rx="34" ry="8"/><ellipse cx="220" cy="92" rx="34" ry="8"/><ellipse cx="340" cy="92" rx="34" ry="8"/><ellipse cx="460" cy="92" rx="34" ry="8"/></g>
+<path d="M0 280 L80 270 L160 276 L240 266 L320 274 L400 264 L480 272 L560 266 L560 330 L0 330Z" fill="#e4d8b8"/>
+<g fill="#b9ad94" stroke="#6d6a63"><rect x="70" y="248" width="10" height="26"/><rect x="190" y="242" width="10" height="26"/><rect x="310" y="248" width="10" height="26"/><rect x="430" y="242" width="10" height="26"/></g>
+<path d="M0 252 Q140 242 280 250 T560 246" stroke="#51767c" fill="none"/>
+<g font-family="Inter Variable,Inter,sans-serif" font-size="13" fill="#182827"><text x="16" y="26" font-weight="650" font-size="15">Sand fins, from above (top) and from the side (bottom)</text>
+<text x="16" y="66">Shore and new land</text><text x="16" y="196">Waves arrive from the lagoon ↑</text><text x="16" y="230">Each fin: 14 m long, 1.4 m high, cast from local sand</text></g>
+</svg><figcaption><b>Sand fins.</b> V-shaped walls, mostly under water. Waves slow down as they pass, so the sand they carry drops behind each fin. Over years the banks join up and rise above the tide.</figcaption></figure>
+
+<figure class="w"><svg viewBox="0 0 1200 300" role="img" aria-label="Side view from the lagoon of one neighbourhood at 1, 10 and 50 years">
+<rect width="1200" height="300" fill="#f6f5f0"/>
+<g font-family="Inter Variable,Inter,sans-serif" font-size="13" fill="#182827"><text x="16" y="26" font-weight="650" font-size="15">Elevation: one neighbourhood seen from the lagoon, over 50 years</text></g>
+<g><rect x="20" y="230" width="360" height="60" fill="#e4d8b8"/><rect x="20" y="236" width="360" height="54" fill="#51767c" opacity=".15"/>
+<g fill="#ece6d8" stroke="#8a7a5a"><rect x="50" y="200" width="40" height="30"/><path d="M46 200 L70 182 L94 200Z" fill="#c9b27c"/><rect x="130" y="200" width="40" height="30"/><path d="M126 200 L150 182 L174 200Z" fill="#c9b27c"/></g>
+<g><rect x="230" y="216" width="56" height="12" fill="#8a6a48"/><path d="M224 200 L258 178 L292 200Z" fill="#c9b27c"/><rect x="234" y="200" width="3" height="16" fill="#5b4a3a"/><rect x="279" y="200" width="3" height="16" fill="#5b4a3a"/></g>
+<g font-family="Inter Variable,Inter,sans-serif"><text x="20" y="62" font-size="14" font-weight="650">Year 1 · 2027</text><text x="20" y="80" font-size="12.5" fill="#4f6467">houses on the ground; first floating home</text></g></g>
+<g transform="translate(400 0)"><rect x="20" y="230" width="360" height="60" fill="#e4d8b8"/><rect x="20" y="222" width="360" height="68" fill="#51767c" opacity=".25"/>
+<rect x="20" y="218" width="360" height="3" fill="#9c8462"/>
+<g><rect x="60" y="206" width="56" height="12" fill="#8a6a48"/><path d="M54 190 L88 168 L122 190Z" fill="#c9b27c"/><rect x="150" y="206" width="56" height="12" fill="#8a6a48"/><path d="M144 190 L178 168 L212 190Z" fill="#c9b27c"/><rect x="240" y="206" width="56" height="12" fill="#8a6a48"/><path d="M234 190 L268 168 L302 190Z" fill="#c9b27c"/></g>
+<g fill="#6f8f4a"><rect x="40" y="219" width="14" height="4"/><rect x="310" y="219" width="22" height="4"/></g>
+<g font-family="Inter Variable,Inter,sans-serif"><text x="20" y="62" font-size="14" font-weight="650">Year 10 · 2036</text><text x="20" y="80" font-size="12.5" fill="#4f6467">water garden; homes and boardwalk float at king tide</text></g></g>
+<g transform="translate(800 0)"><rect x="20" y="230" width="360" height="60" fill="#e4d8b8"/><path d="M20 230 L200 230 L230 196 L380 196 L380 290 L20 290Z" fill="#f0e4bd"/><rect x="20" y="214" width="200" height="76" fill="#51767c" opacity=".3"/>
+<g fill="#3f5f3a"><circle cx="236" cy="190" r="7"/><circle cx="250" cy="188" r="6"/></g>
+<g><rect x="270" y="182" width="56" height="12" fill="#8a6a48"/><path d="M264 166 L298 144 L332 166Z" fill="#c9b27c"/></g>
+<g><rect x="80" y="196" width="56" height="12" fill="#8a6a48"/><path d="M74 180 L108 158 L142 180Z" fill="#c9b27c"/></g>
+<g fill="#6f8f4a"><rect x="150" y="211" width="22" height="4"/><rect x="40" y="211" width="22" height="4"/></g>
+<g font-family="Inter Variable,Inter,sans-serif"><text x="20" y="62" font-size="14" font-weight="650">Year 50 · 2076</text><text x="20" y="80" font-size="12.5" fill="#4f6467">some homes moved onto new land; the middle is a garden</text></g></g>
+</svg><figcaption><b>Over time.</b> The same neighbourhood: first houses on the ground, then homes that float at king tide, then some homes resting on land the lagoon has grown.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="materials"><div class="in">
+<div class="tag">Look closer · Materials</div>
+<h2>Materials grown on the island</h2>
+<p class="lead">Very little needs to be shipped in. Each material comes with a simple experiment that a school lab or a local workshop could run, and a clear test of success.</p>
+<div class="scroll" style="margin-top:14px"><table class="stack">
+<thead><tr><th>Material</th><th>How sure</th><th>Used for</th><th>Experiment</th><th>Success if</th></tr></thead>
+<tbody>
+<tr><td>Grown stone (<button class="term" data-t="mineral accretion">mineral accretion</button>)</td><td><span class="ev e">Proven</span></td><td>Reef frames, home hulls</td><td>Steel mesh in seawater tanks with a small solar panel, at three power levels</td><td>More than 0.4 kg of stone per kWh, and cracks fill themselves</td></tr>
+<tr><td>Sand concrete without cement (<button class="term" data-t="geopolymer">geopolymer</button>)</td><td><span class="ev t">Being tested</span></td><td>Sand fins</td><td>Cast tiles and fins from beach sand in 3D-printed moulds</td><td>Strong enough after a month in seawater, and sea life settles on it</td></tr>
+<tr><td>Coconut fibre + mushroom roots (<button class="term" data-t="mycelium">mycelium</button>)</td><td><span class="ev t">Being tested</span></td><td>Floating hulls, rafts</td><td>Grow mushroom roots through coconut fibre, then seal it</td><td>Still floats well after a year in water</td></tr>
+<tr><td>Bacteria-made rock (<button class="term" data-t="MICP">MICP</button>)</td><td><span class="ev s">Speculative</span> here</td><td>Hardening new land edges</td><td>Spray bacteria and nutrients onto sand columns in seawater</td><td>Sand turns firm without harming lagoon life</td></tr>
+<tr><td>Pandanus and coconut-fibre lashing</td><td><span class="ev e">Proven</span></td><td>Frames, roofs</td><td>Compare traditional lashed joints with machine-cut joints, with local builders</td><td>Can be repaired in a day with local materials</td></tr>
+<tr><td>Floating pulaka beds</td><td><span class="ev t">Being tested</span></td><td>Pulaka rafts</td><td>Grow pulaka in compost beds floating on salty water</td><td>Roots stay below the salt level the plant can bear</td></tr>
+</tbody></table></div>
+
+<h3 style="margin-top:34px">How the design is calculated and made</h3>
+<div class="flow">
+<div><b>1 · Measure</b>Drone and laser surveys of the ground; tide and salt sensors.</div>
+<div><b>2 · Simulate</b>Computer models of waves, sand movement and underground water.</div>
+<div><b>3 · Search</b>The computer tries thousands of fin and frame layouts and keeps the best balance of sand caught, habitat and material used.</div>
+<div><b>4 · Test</b>Small models in a wave tank with real reef sand.</div>
+<div><b>5 · Make</b>Robots print fins; local builders assemble homes and rafts.</div>
+<div><b>6 · Learn</b>Each year, new measurements reset the next round of design.</div>
+</div>
+<p class="k" style="margin-top:8px">Tools a specialist would use: Rhino and Grasshopper (design), XBeach or SWASH (waves and sand), SEAWAT (underground water), Wallacei (searching many design options).</p>
+</div></section>
+
+<section class="band alt" id="testing"><div class="in">
+<div class="tag">Judge · Results over 1, 10 and 50 years</div>
+<h2 id="testTitle">With and without the project</h2>
+<p class="lead">These numbers come straight from the design engine, for the sea-level rise you picked there. Change the engine and the table changes too.</p>
+<div class="scroll" style="margin-top:14px"><table id="testTable"></table></div>
+<div class="tw">
+<div class="card"><h3>What the comparison shows</h3><p id="finding"></p></div>
+<div class="card"><h3>Honest limits</h3><p>The new land needs starter sand for its first decades, because the reef makes sand slowly. The model leaves out cost, water quality in the lagoon, and the big social question of who owns new land and who moves. Next steps: a real survey, wave-tank tests of the fins, and a first pilot of six floating homes built with the community.</p></div>
+</div>
+<h3 style="margin-top:30px">Judging the five ideas</h3>
+<p class="k">Scores from 1 (low) to 5 (high), the author's own judgement from the research.</p>
+<div class="scroll" style="margin-top:8px"><table class="stack" id="judge"></table></div>
+</div></section>
+
+<section class="band" id="glossary"><div class="in">
+<div class="tag">Words</div>
+<h2>Words used on this page</h2>
+<div class="gl" id="gl"></div>
+</div></section>
+
+<section class="band alt" id="sources"><div class="in">
+<div class="tag">Sources</div>
+<h2>Where the facts come from</h2>
+<ol class="refs">
+<li>NASA Sea Level Change Team (2023). <a href="https://zenodo.org/records/8069320">Assessment of Sea Level Rise and Associated Impacts for Tuvalu</a>.</li>
+<li>NASA (2024). <a href="https://www.nasa.gov/science-research/earth-science/nasa-analysis-shows-irreversible-sea-level-rise-for-pacific-islands">Analysis shows irreversible sea level rise for Pacific islands</a>.</li>
+<li>Commonwealth Secretariat (2026). Commonwealth Case Studies on Sea Level Rise: Common Themes Report.</li>
+<li>UNDP. <a href="https://www.undp.org/pacific/tcap">Tuvalu Coastal Adaptation Project</a> and <a href="https://www.undp.org/pacific/tcap/tcap-ii">TCAP II</a>.</li>
+<li>Fujita, K. et al. (2009). Production of large benthic foraminifers around Fongafale Island, Funafuti Atoll. Coral Reefs. See also <a href="https://link.springer.com/article/10.1007/s00338-004-0396-8">Collen and Garton (2004)</a>.</li>
+<li>Kench, P. S. et al. (2018). Patterns of island change and persistence offer alternate adaptation pathways for atoll nations. Nature Communications 9.</li>
+<li>JICA. <a href="https://openjicareport.jica.go.jp/pdf/12020640_01.pdf">Study for assessment of ecosystem, coastal erosion and protection, Tuvalu</a>.</li>
+<li>MIT Self-Assembly Lab and Invena. <a href="https://selfassemblylab.mit.edu/growingislands">Growing Islands</a>, Maldives.</li>
+<li>Margheritini, L. et al. (2021). <a href="https://www.frontiersin.org/articles/10.3389/fmars.2021.652986/pdf">Innovative material can mimic coral and boulder reefs properties</a>. Frontiers in Marine Science.</li>
+<li>Goreau, T. and Hilbertz, W. <a href="https://www.cbd.int/doc/case-studies/tttc/tttc-00160-en.pdf">Biorock mineral accretion technology</a>.</li>
+<li>Living Seawalls (SIMS and Reef Design Lab). <a href="https://plymouth.ac.uk/research/marine-eco-engineering-research-unit/living-seawalls-in-plymouth">Living Seawalls</a>.</li>
+<li>Waterstudio (Maldives Floating City) and BIG / Oceanix (Oceanix Busan): floating precedents, tested here as the Float option.</li>
+<li>Hensel, Menges and Weinstock (eds) (2004). Emergence: Morphogenetic Design Strategies. Architectural Design.</li>
+<li>Menges, A. (ed.) (2012). Material Computation. Architectural Design.</li>
+<li>Armstrong, R. and Spiller, N. (eds) (2011). Protocell Architecture. Architectural Design.</li>
+<li>Studio precedent on the same site: The Rising Maneapa, a shared refuge on the TCAP land, which this project extends to the whole island.</li>
+</ol>
+</div></section>
+<footer>Fenua Ola · Architecture Beyond HumanScape, individual final, 2026 · The simulation shows design ideas to be tested, not predictions.</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
